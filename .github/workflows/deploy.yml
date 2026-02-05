@@ -1,0 +1,25 @@
+name: Deploy a GitHub Pages con Token Manual
+
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+         
+          personal_token: ${{ secrets.MY_DEPLOY_TOKEN }}
+          
+          publish_dir: ./ 
+          
+          publish_branch: gh-pages
